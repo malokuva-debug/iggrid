@@ -291,9 +291,9 @@
 
   <div class="eyebrow">grid foundry</div>
   <h1>Slice a feed into a<br><em>single canvas.</em></h1>
-  <p class="lede">Pick your rows and columns, and this generates a real Photoshop file — full-size, uncompressed, 300&nbsp;ppi, with native guides dropped exactly on every seam — ready to download and design straight into. Grab the matching export script too, and Photoshop will cut and save every tile back out at full quality when you're done.</p>
+  <p class="lede">Pick your rows and columns, and this generates a real Photoshop file — full-size, uncompressed, 16‑bit, 300&nbsp;ppi, with native guides dropped exactly on every seam — ready to download and design straight into. Grab the matching export script too, and Photoshop will cut and save every tile back out at full quality when you're done.</p>
 
-  <div class="quality-badge">Always maximum quality — uncompressed · 8‑bit · 300 ppi</div>
+  <div class="quality-badge">Always maximum quality — uncompressed · 16‑bit · 300 ppi</div>
 
   <div class="layout">
     <div class="controls">
@@ -346,7 +346,7 @@
         <div class="stat-row"><span>Total canvas</span><b id="statCanvas">3240 × 3240 px</b></div>
         <div class="stat-row"><span>Grid</span><b id="statGrid">3 × 3 · 9 tiles</b></div>
         <div class="stat-row"><span>Guides placed</span><b id="statGuides">4</b></div>
-        <div class="stat-row"><span>Resolution</span><b>300 ppi · 8‑bit · uncompressed</b></div>
+        <div class="stat-row"><span>Resolution</span><b>300 ppi · 16‑bit · uncompressed</b></div>
         <div class="stat-row"><span>Est. file size</span><b id="statFileSize">~31.5 MB</b></div>
       </div>
     </div>
@@ -367,7 +367,7 @@
   </div>
 
   <footer>
-    <strong>How it works —</strong> the download is a genuine binary .psd (flattened RGB, 8‑bit, 300&nbsp;ppi, uncompressed) built directly in your browser. Nothing uploads anywhere. Photoshop's native "Grid & Guides" resource is written into the file, so every seam between tiles shows up as a real, snappable, deletable guide the moment you open it — no manual dragging required. Design across the full canvas, then export each cell for its own post.
+    <strong>How it works —</strong> the download is a genuine binary .psd (flattened RGB, 16‑bit per channel, 300&nbsp;ppi, uncompressed) built directly in your browser. Nothing uploads anywhere. Photoshop's native "Grid & Guides" resource is written into the file, so every seam between tiles shows up as a real, snappable, deletable guide the moment you open it — no manual dragging required. Design across the full canvas, then export each cell for its own post.
     <br><br>
     <strong>Export script —</strong> a matching ExtendScript (.jsx) that slices the open PSD along the same rows/columns and saves every tile out as a lossless, full-quality file in one pass — run it from Photoshop's File → Scripts → Browse.
     <br><br>
@@ -422,7 +422,7 @@
     statCanvas.textContent = s.width+' × '+s.height+' px';
     statGrid.textContent = s.cols+' × '+s.rows+' · '+(s.cols*s.rows)+' tiles';
     statGuides.textContent = guides;
-    const bytes = s.width*s.height*3 + 4096;
+    const bytes = s.width*s.height*3*2 + 4096;
     statFileSize.textContent = '~'+(bytes/1048576).toFixed(1)+' MB';
     const bigSide = Math.max(s.width,s.height);
     const megapixels = (s.width*s.height)/1e6;
@@ -513,6 +513,25 @@
     return concat(parts);
   }
 
+  // Builds one 16-bit-per-sample channel plane, big-endian, filled with a
+  // single 8-bit color value scaled to full 16-bit range (v*257 maps
+  // 0-255 exactly onto 0-65535). Uses copyWithin doubling instead of a
+  // per-pixel loop so even large canvases fill in milliseconds.
+  function fill16Plane(totalPixels, value8bit){
+    const v16 = value8bit * 257;
+    const hi = (v16>>8)&0xff, lo = v16&0xff;
+    const bytes = new Uint8Array(totalPixels*2);
+    if(bytes.length===0) return bytes;
+    bytes[0]=hi; bytes[1]=lo;
+    let filled=2;
+    while(filled < bytes.length){
+      const copyLen = Math.min(filled, bytes.length-filled);
+      bytes.copyWithin(filled, 0, copyLen);
+      filled += copyLen;
+    }
+    return bytes;
+  }
+
   function buildPSDBlob(state){
     const {width,height,cols,rows,cellW,cellH}=state;
     const {r,g,b}=hexToRgb(bgColorHex.value.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/)?bgColorHex.value:bgColor.value);
@@ -528,7 +547,7 @@
       u16(3),
       u32(height),
       u32(width),
-      u16(8),
+      u16(16),
       u16(3)
     ]);
 
@@ -545,9 +564,9 @@
     const compression = u16(0);
 
     const total = width*height;
-    const rPlane = new Uint8Array(total).fill(r);
-    const gPlane = new Uint8Array(total).fill(g);
-    const bPlane = new Uint8Array(total).fill(b);
+    const rPlane = fill16Plane(total, r);
+    const gPlane = fill16Plane(total, g);
+    const bPlane = fill16Plane(total, b);
 
     const blob = new Blob(
       [header, colorModeSection, resourcesSection, layerMaskSection, compression, rPlane, gPlane, bPlane],
