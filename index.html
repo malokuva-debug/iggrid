@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grid Foundry — Grid Analyzer</title>
+<title>Grid Foundry — Instagram Grid PSD Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -30,170 +30,274 @@
     font-family:'Inter',system-ui,sans-serif;
     min-height:100vh;
   }
-  .wrap{max-width:1180px;margin:0 auto;padding:64px 32px 96px;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:64px 32px 96px;
+  }
   .eyebrow{
     font-family:'JetBrains Mono',monospace;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:22px;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
   }
-  .eyebrow::before{content:'';width:22px;height:1px;background:var(--gold-soft);}
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;background:var(--gold-soft);
+  }
   h1{
-    font-family:'Fraunces',serif;font-weight:500;
-    font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.01em;margin:0 0 18px;
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(36px,5vw,58px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin:0 0 18px;
   }
-  h1 em{font-style:italic;font-weight:300;color:var(--gold);}
-  .lede{font-size:16px;line-height:1.6;color:var(--paper-dim);max-width:560px;margin:0 0 20px;}
-  .quality-badge{
-    display:inline-flex;align-items:center;gap:6px;
-    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:5px 11px;margin-bottom:20px;
+  h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--gold);
   }
-  .quality-badge::before{content:'●';font-size:8px;}
-
-  .layout{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start;}
-  @media (max-width:900px){.layout{grid-template-columns:1fr;}}
-
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
-  .panel + .panel{margin-top:20px;}
-
-  .dropzone{
-    border:1px dashed var(--line);
+  .lede{
+    font-size:16px;
+    line-height:1.6;
+    color:var(--paper-dim);
+    max-width:520px;
+    margin:0 0 56px;
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:360px 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;}
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
     border-radius:var(--radius);
-    padding:28px 18px;
-    text-align:center;
-    cursor:pointer;
-    transition:border-color .15s ease, background .15s ease;
-    margin-bottom:18px;
+    padding:28px;
   }
-  .dropzone.drag{border-color:var(--gold); background:rgba(201,163,92,.06);}
-  .dropzone .icon{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--gold);margin-bottom:8px;}
-  .dropzone .main{font-size:13px;color:var(--paper);margin-bottom:4px;}
-  .dropzone .sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--paper-dim);}
-  input[type=file]{display:none;}
-
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+  .panel + .panel{margin-top:20px;}
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:16px;
+  }
   .field{margin-bottom:16px;}
   .field label{
-    display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:8px;
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    margin-bottom:8px;
   }
   .field input[type=number], .field input[type=text]{
-    width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--paper);
-    font-family:'JetBrains Mono',monospace;font-size:14px;padding:11px 12px;border-radius:var(--radius);
-    outline:none;transition:border-color .15s ease;
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--paper);
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    padding:11px 12px;
+    border-radius:var(--radius);
+    outline:none;
+    transition:border-color .15s ease;
   }
   .field input:focus{border-color:var(--gold-soft);}
-  .toggle-row{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:11px 0;border-top:1px solid var(--line);
+  .swatches{display:flex;gap:8px;align-items:center;}
+  .swatch{
+    width:32px;height:32px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    cursor:pointer;
+    flex:none;
+    position:relative;
   }
-  .toggle-row:first-of-type{border-top:none;}
-  .toggle-row span{font-size:13px;color:var(--paper);}
-  .toggle-row .sub{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--paper-dim);margin-top:2px;}
-  .switch{
-    position:relative;width:38px;height:21px;flex:none;
-    background:var(--panel-2);border:1px solid var(--line);border-radius:999px;cursor:pointer;
+  .swatch.active::after{
+    content:'';
+    position:absolute; inset:-4px;
+    border:1px solid var(--gold);
+    border-radius:50%;
   }
-  .switch::after{
-    content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
-    background:var(--paper-dim);transition:transform .15s ease, background .15s ease;
-  }
-  .switch.on{border-color:var(--gold-soft);}
-  .switch.on::after{transform:translateX(17px);background:var(--gold);}
-
-  .slider-field{margin-bottom:16px;}
-  .slider-field .row{display:flex;justify-content:space-between;margin-bottom:8px;}
-  .slider-field label{
-    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--paper-dim);
-  }
-  .slider-field .val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);}
-  input[type=range]{
-    width:100%;-webkit-appearance:none;height:2px;background:var(--line);border-radius:2px;outline:none;
-  }
-  input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold);cursor:pointer;
-  }
-  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;}
-
   .colorfield{display:flex;gap:10px;align-items:center;}
   .colorfield input[type=color]{
-    -webkit-appearance:none;width:38px;height:38px;padding:0;border:1px solid var(--line);
-    border-radius:50%;background:none;cursor:pointer;flex:none;
+    -webkit-appearance:none;
+    width:38px;height:38px;
+    padding:0;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:none;
+    cursor:pointer;
+    flex:none;
   }
   .colorfield input[type=color]::-webkit-color-swatch-wrapper{padding:0;border-radius:50%;}
   .colorfield input[type=color]::-webkit-color-swatch{border:none;border-radius:50%;}
-
+  .hint{
+    font-size:12px;
+    color:var(--paper-dim);
+    line-height:1.55;
+    margin-top:-4px;
+    margin-bottom:18px;
+  }
+  .stat-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--paper-dim);
+    padding:9px 0;
+    border-top:1px solid var(--line);
+  }
+  .stat-row:first-of-type{border-top:none;}
+  .stat-row b{color:var(--paper);font-weight:500;}
+  .warn{
+    display:none;
+    margin-top:14px;
+    padding:11px 12px;
+    background:rgba(201,107,92,.1);
+    border:1px solid rgba(201,107,92,.35);
+    color:#e0a99e;
+    font-size:12px;
+    line-height:1.5;
+    border-radius:var(--radius);
+  }
+  .warn.show{display:block;}
   button.generate{
-    width:100%;margin-top:6px;background:var(--gold);color:#181410;border:none;
-    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
-    font-weight:500;padding:16px 18px;border-radius:var(--radius);cursor:pointer;
+    width:100%;
+    margin-top:6px;
+    background:var(--gold);
+    color:#181410;
+    border:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:16px 18px;
+    border-radius:var(--radius);
+    cursor:pointer;
     transition:background .15s ease, transform .1s ease;
   }
   button.generate:hover{background:#dcb46e;}
   button.generate:active{transform:scale(.99);}
   button.generate:disabled{background:var(--gold-soft);cursor:not-allowed;}
-  button.generate.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold-soft);margin-top:10px;}
+  button.generate.secondary{
+    background:transparent;
+    color:var(--gold);
+    border:1px solid var(--gold-soft);
+    margin-top:10px;
+  }
   button.generate.secondary:hover{background:rgba(201,163,92,.08);}
-
-  .status{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gold);margin-top:12px;min-height:14px;}
-
-  .stat-row{
-    display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;
-    color:var(--paper-dim);padding:9px 0;border-top:1px solid var(--line);
+  .quality-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold-soft);
+    border-radius:999px;
+    padding:5px 11px;
+    margin-bottom:20px;
   }
-  .stat-row:first-of-type{border-top:none;}
-  .stat-row b{color:var(--paper);font-weight:500;}
+  .quality-badge::before{content:'●';font-size:8px;}
+  .status{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--gold);
+    margin-top:12px;
+    min-height:14px;
+  }
 
-  .preview-panel{padding:28px;display:flex;flex-direction:column;gap:18px;}
-  .preview-head{display:flex;justify-content:space-between;align-items:baseline;}
-  .preview-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin:0;}
-  .preview-head span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--paper-dim);}
+  /* preview */
+  .preview-panel{
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .preview-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .preview-head h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:20px;
+    margin:0;
+  }
+  .preview-head span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--paper-dim);
+  }
   .stage{
-    background:
-      linear-gradient(45deg,#141414 25%,transparent 25%),
-      linear-gradient(-45deg,#141414 25%,transparent 25%),
-      linear-gradient(45deg,transparent 75%,#141414 75%),
-      linear-gradient(-45deg,transparent 75%,#141414 75%);
-    background-size:20px 20px;
-    background-position:0 0,0 10px,10px -10px,-10px 0px;
-    background-color:#000;
+    background:#000;
     border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    padding:20px;min-height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    min-height:420px;
   }
-  .stage.empty{color:var(--paper-dim);font-family:'JetBrains Mono',monospace;font-size:12px;}
-  #previewCanvas{max-width:100%;height:auto;display:block;}
-  .legend{display:flex;gap:22px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--paper-dim);}
-  .legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+  #gridCanvas{
+    max-width:100%;
+    height:auto;
+    display:block;
+  }
+  .legend{
+    display:flex;
+    gap:22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--paper-dim);
+  }
+  .legend .dot{
+    display:inline-block;
+    width:8px;height:8px;
+    border-radius:50%;
+    margin-right:7px;
+    vertical-align:middle;
+  }
   .legend .dot.g{background:var(--guide);}
-  .legend .dot.a{background:var(--danger);}
+  .legend .dot.f{background:var(--gold);}
 
-  footer{margin-top:44px;font-size:12px;color:var(--paper-dim);line-height:1.7;max-width:640px;}
+  footer{
+    margin-top:44px;
+    font-size:12px;
+    color:var(--paper-dim);
+    line-height:1.7;
+    max-width:640px;
+  }
   footer strong{color:var(--paper);}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="eyebrow">grid foundry · analyzer</div>
-  <h1>Upload a mark.<br><em>Read its grid.</em></h1>
-  <p class="lede">Drop in any icon, logo or shape and this finds the artwork inside the canvas, then lays the same construction grid over it — dividers, corner diagonals, and node markers at every intersection — so you can see how it was built, or use it as a starting scaffold for your own.</p>
-  <div class="quality-badge">Analyzes locally · full-resolution export · nothing uploaded anywhere</div>
+  <div class="eyebrow">grid foundry</div>
+  <h1>Slice a feed into a<br><em>single canvas.</em></h1>
+  <p class="lede">Pick your rows and columns, and this generates a real Photoshop file — full-size, uncompressed, 300&nbsp;ppi, with native guides dropped exactly on every seam — ready to download and design straight into. Grab the matching export script too, and Photoshop will cut and save every tile back out at full quality when you're done.</p>
+
+  <div class="quality-badge">Always maximum quality — uncompressed · 8‑bit · 300 ppi</div>
 
   <div class="layout">
     <div class="controls">
       <div class="panel">
-        <div class="dropzone" id="dropzone">
-          <div class="icon">◧</div>
-          <div class="main">Drop an image, or click to browse</div>
-          <div class="sub">PNG, JPG, WEBP — transparency read automatically</div>
-          <input type="file" id="fileInput" accept="image/*">
-        </div>
-        <div class="status" id="uploadStatus"></div>
-      </div>
-
-      <div class="panel" id="controlsPanel" style="display:none;">
         <div class="field-row">
           <div class="field">
             <label for="rows">Rows</label>
@@ -205,71 +309,69 @@
           </div>
         </div>
 
-        <div class="toggle-row">
-          <span>Corner-to-corner diagonals
-            <span class="sub">Full analyzed bounds</span>
-          </span>
-          <div class="switch on" id="toggleCorner"></div>
-        </div>
-        <div class="toggle-row">
-          <span>Per-cell diagonals
-            <span class="sub">X inside every cell</span>
-          </span>
-          <div class="switch" id="toggleCell"></div>
-        </div>
-        <div class="toggle-row">
-          <span>Anchor points
-            <span class="sub">Nodes at every intersection</span>
-          </span>
-          <div class="switch on" id="toggleAnchors"></div>
-        </div>
-
-        <div class="slider-field" style="margin-top:16px;">
-          <div class="row">
-            <label>Sensitivity</label>
-            <span class="val" id="sensVal">24</span>
+        <div class="field-row">
+          <div class="field">
+            <label for="cellW">Cell width (px)</label>
+            <input type="number" id="cellW" min="200" max="2160" step="10" value="1080">
           </div>
-          <input type="range" id="sensitivity" min="4" max="80" value="24">
+          <div class="field">
+            <label for="cellH">Cell height (px)</label>
+            <input type="number" id="cellH" min="200" max="2160" step="10" value="1080">
+          </div>
         </div>
 
         <div class="field">
-          <label>Guide color</label>
+          <label>Canvas fill</label>
           <div class="colorfield">
-            <input type="color" id="guideColor" value="#4fa3ff">
-            <input type="text" id="guideColorHex" value="#4FA3FF">
+            <input type="color" id="bgColor" value="#0d0c0e">
+            <input type="text" id="bgColorHex" value="#0D0C0E">
           </div>
         </div>
+        <div class="hint">This fills the flattened background layer. Guides and layout are unaffected — pick anything close to your design's base tone.</div>
 
-        <button class="generate secondary" id="reanalyzeBtn">Re-analyze bounds</button>
-        <button class="generate" id="downloadBtn">Download PNG with grid</button>
+        <div class="field">
+          <label for="filename">File name</label>
+          <input type="text" id="filename" value="instagram-grid">
+        </div>
+
+        <div class="warn" id="sizeWarn">Large canvas — this stays fully uncompressed and lossless regardless, so generation just takes a few extra seconds. Worth the wait.</div>
+
+        <button class="generate" id="genBtn">Generate &amp; download .psd</button>
+        <button class="generate secondary" id="scriptBtn">Download Photoshop export script (.jsx)</button>
+        <button class="generate secondary" id="pluginBtn">Download Construction Grid plugin (.jsx)</button>
         <div class="status" id="status"></div>
       </div>
 
-      <div class="panel" id="statsPanel" style="display:none;">
-        <div class="stat-row"><span>Image size</span><b id="statSize">—</b></div>
-        <div class="stat-row"><span>Detected bounds</span><b id="statBounds">—</b></div>
-        <div class="stat-row"><span>Grid</span><b id="statGrid">—</b></div>
-        <div class="stat-row"><span>Anchor points</span><b id="statAnchors">—</b></div>
+      <div class="panel">
+        <div class="stat-row"><span>Total canvas</span><b id="statCanvas">3240 × 3240 px</b></div>
+        <div class="stat-row"><span>Grid</span><b id="statGrid">3 × 3 · 9 tiles</b></div>
+        <div class="stat-row"><span>Guides placed</span><b id="statGuides">4</b></div>
+        <div class="stat-row"><span>Resolution</span><b>300 ppi · 8‑bit · uncompressed</b></div>
+        <div class="stat-row"><span>Est. file size</span><b id="statFileSize">~31.5 MB</b></div>
       </div>
     </div>
 
     <div class="panel preview-panel">
       <div class="preview-head">
-        <h2>Analysis preview</h2>
-        <span id="previewNote">upload to begin</span>
+        <h2>Live preview</h2>
+        <span id="previewNote">what opens in Photoshop</span>
       </div>
-      <div class="stage" id="stage">
-        <span class="stage-empty-text">No image loaded yet</span>
+      <div class="stage">
+        <canvas id="gridCanvas" width="640" height="640"></canvas>
       </div>
       <div class="legend">
-        <span><span class="dot g"></span>Grid + diagonals</span>
-        <span><span class="dot a"></span>Detected artwork bounds</span>
+        <span><span class="dot g"></span>Photoshop guide (real, editable)</span>
+        <span><span class="dot f"></span>Tile boundary</span>
       </div>
     </div>
   </div>
 
   <footer>
-    <strong>How it works —</strong> when you drop in an image, it's read into a canvas locally in your browser — nothing is uploaded anywhere. The analyzer samples the corner pixels as the background reference (or reads the alpha channel, if your PNG has transparency), then scans for where the artwork actually starts and ends. That tight bounding box becomes the base for the same construction-grid logic as the Photoshop plugin: even row/column divisions, corner-to-corner diagonals, optional per-cell X's, and a node at every intersection. Raise Sensitivity if the background isn't flat and the box is grabbing too much; lower it if it's clipping part of the mark. Export bakes the grid into a full-resolution PNG alongside your original artwork.
+    <strong>How it works —</strong> the download is a genuine binary .psd (flattened RGB, 8‑bit, 300&nbsp;ppi, uncompressed) built directly in your browser. Nothing uploads anywhere. Photoshop's native "Grid & Guides" resource is written into the file, so every seam between tiles shows up as a real, snappable, deletable guide the moment you open it — no manual dragging required. Design across the full canvas, then export each cell for its own post.
+    <br><br>
+    <strong>Export script —</strong> a matching ExtendScript (.jsx) that slices the open PSD along the same rows/columns and saves every tile out as a lossless, full-quality file in one pass — run it from Photoshop's File → Scripts → Browse.
+    <br><br>
+    <strong>Construction Grid plugin —</strong> a second ExtendScript, this one with its own custom dark dialog interface, for drawing the diagonal / anchor-point construction grids designers use to build icons and monograms — the kind of grid with corner-to-corner diagonals, per-cell X's, and node markers at every intersection. Set rows, columns, which diagonals to include, dot size, stroke width, opacity and color, then generate — it draws everything onto one clearly-named layer you can hide or delete before exporting.
   </footer>
 
 </div>
@@ -277,267 +379,622 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
+  const rowsEl=$('rows'), colsEl=$('cols'), cellWEl=$('cellW'), cellHEl=$('cellH');
+  const bgColor=$('bgColor'), bgColorHex=$('bgColorHex');
+  const filenameEl=$('filename');
+  const genBtn=$('genBtn'), scriptBtn=$('scriptBtn'), pluginBtn=$('pluginBtn'), statusEl=$('status'), sizeWarn=$('sizeWarn');
+  const statCanvas=$('statCanvas'), statGrid=$('statGrid'), statGuides=$('statGuides'), statFileSize=$('statFileSize');
+  const canvas=$('gridCanvas'), ctx=canvas.getContext('2d');
 
-  const dropzone=$('dropzone'), fileInput=$('fileInput'), uploadStatus=$('uploadStatus');
-  const controlsPanel=$('controlsPanel'), statsPanel=$('statsPanel');
-  const rowsEl=$('rows'), colsEl=$('cols');
-  const toggleCorner=$('toggleCorner'), toggleCell=$('toggleCell'), toggleAnchors=$('toggleAnchors');
-  const sensitivity=$('sensitivity'), sensVal=$('sensVal');
-  const guideColor=$('guideColor'), guideColorHex=$('guideColorHex');
-  const reanalyzeBtn=$('reanalyzeBtn'), downloadBtn=$('downloadBtn'), statusEl=$('status');
-  const stage=$('stage'), previewNote=$('previewNote');
-  const statSize=$('statSize'), statBounds=$('statBounds'), statGrid=$('statGrid'), statAnchors=$('statAnchors');
-
-  let sourceImage=null;     // HTMLImageElement
-  let canvas=null;          // the visible/export canvas, natural resolution
-  let ctx=null;
-  let bounds=null;          // {left, top, right, bottom} in image px
-
-  const state={
-    corner:true, cell:false, anchors:true, sensitivity:24
-  };
-
-  // ---------- upload handling ----------
-
-  function openPicker(){ fileInput.click(); }
-  dropzone.addEventListener('click', openPicker);
-  dropzone.addEventListener('dragover', e=>{ e.preventDefault(); dropzone.classList.add('drag'); });
-  dropzone.addEventListener('dragleave', ()=> dropzone.classList.remove('drag'));
-  dropzone.addEventListener('drop', e=>{
-    e.preventDefault(); dropzone.classList.remove('drag');
-    if(e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
-  });
-  fileInput.addEventListener('change', e=>{
-    if(e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
-  });
-
-  function loadFile(file){
-    if(!file.type.startsWith('image/')){
-      uploadStatus.textContent='That doesn\'t look like an image file.';
-      return;
-    }
-    uploadStatus.textContent='Loading '+file.name+'…';
-    const reader=new FileReader();
-    reader.onload=e=>{
-      const img=new Image();
-      img.onload=()=>{
-        sourceImage=img;
-        setupCanvas();
-        analyzeAndDraw();
-        controlsPanel.style.display='block';
-        statsPanel.style.display='block';
-        previewNote.textContent=file.name;
-        uploadStatus.textContent='Loaded '+img.naturalWidth+'×'+img.naturalHeight+'px.';
-      };
-      img.onerror=()=>{ uploadStatus.textContent='Could not read that image.'; };
-      img.src=e.target.result;
-    };
-    reader.readAsDataURL(file);
+  function clampInt(v,min,max){
+    v=parseInt(v,10); if(isNaN(v)) v=min;
+    return Math.max(min,Math.min(max,v));
   }
 
-  function setupCanvas(){
-    stage.innerHTML='';
-    canvas=document.createElement('canvas');
-    canvas.id='previewCanvas';
-    canvas.width=sourceImage.naturalWidth;
-    canvas.height=sourceImage.naturalHeight;
-    ctx=canvas.getContext('2d');
-    stage.appendChild(canvas);
+  function hexToRgb(hex){
+    hex=hex.replace('#','');
+    if(hex.length===3) hex=hex.split('').map(c=>c+c).join('');
+    const n=parseInt(hex,16);
+    return {r:(n>>16)&255, g:(n>>8)&255, b:n&255};
   }
 
-  // ---------- analysis ----------
-
-  function detectBounds(sensitivityPx){
-    const w=canvas.width, h=canvas.height;
-    ctx.drawImage(sourceImage,0,0,w,h);
-    const imgData=ctx.getImageData(0,0,w,h);
-    const data=imgData.data;
-
-    // background reference: average of 4 corner pixels
-    const corners=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
-    let bgR=0,bgG=0,bgB=0;
-    corners.forEach(([x,y])=>{
-      const i=(y*w+x)*4;
-      bgR+=data[i]; bgG+=data[i+1]; bgB+=data[i+2];
-    });
-    bgR/=4; bgG/=4; bgB/=4;
-
-    let hasAlpha=false;
-    for(let i=3;i<data.length;i+=4*4001){ if(data[i]<250){ hasAlpha=true; break; } }
-
-    // stride sampling for performance on large images
-    const totalPx=w*h;
-    const stride=Math.max(1, Math.floor(Math.sqrt(totalPx/1200000)));
-
-    let minX=w, minY=h, maxX=0, maxY=0, found=false;
-
-    for(let y=0;y<h;y+=stride){
-      for(let x=0;x<w;x+=stride){
-        const i=(y*w+x)*4;
-        let isSubject;
-        if(hasAlpha){
-          isSubject = data[i+3] > 20;
-        } else {
-          const dr=data[i]-bgR, dg=data[i+1]-bgG, db=data[i+2]-bgB;
-          isSubject = Math.sqrt(dr*dr+dg*dg+db*db) > sensitivityPx;
-        }
-        if(isSubject){
-          found=true;
-          if(x<minX)minX=x; if(x>maxX)maxX=x;
-          if(y<minY)minY=y; if(y>maxY)maxY=y;
-        }
-      }
-    }
-
-    if(!found){
-      return {left:0, top:0, right:w, bottom:h};
-    }
-    const pad=Math.round(Math.min(w,h)*0.015);
-    return {
-      left:Math.max(0,minX-pad),
-      top:Math.max(0,minY-pad),
-      right:Math.min(w,maxX+stride+pad),
-      bottom:Math.min(h,maxY+stride+pad)
-    };
-  }
-
-  // ---------- drawing ----------
-
-  function lineSegments(rows, cols, b){
-    const lines=[]; // {x1,y1,x2,y2}
-    const W=b.right-b.left, H=b.bottom-b.top;
-    const cellW=W/cols, cellH=H/rows;
-    for(let c=1;c<cols;c++){
-      const x=b.left+c*cellW;
-      lines.push([x,b.top,x,b.bottom]);
-    }
-    for(let r=1;r<rows;r++){
-      const y=b.top+r*cellH;
-      lines.push([b.left,y,b.right,y]);
-    }
-    return {lines, cellW, cellH};
-  }
-
-  function draw(){
-    if(!sourceImage) return;
-    const w=canvas.width, h=canvas.height;
-    ctx.clearRect(0,0,w,h);
-    ctx.drawImage(sourceImage,0,0,w,h);
-
-    const rows=Math.max(1, parseInt(rowsEl.value,10)||1);
-    const cols=Math.max(1, parseInt(colsEl.value,10)||1);
-    const b=bounds || {left:0,top:0,right:w,bottom:h};
-    const {lines, cellW, cellH}=lineSegments(rows, cols, b);
-
-    const lw=Math.max(1, Math.round(Math.min(w,h)*0.0028));
-    ctx.strokeStyle=guideColor.value;
-    ctx.lineWidth=lw;
-    ctx.setLineDash([]);
-
-    lines.forEach(([x1,y1,x2,y2])=>{
-      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-    });
-
-    if(state.corner){
-      ctx.beginPath(); ctx.moveTo(b.left,b.top); ctx.lineTo(b.right,b.bottom); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(b.right,b.top); ctx.lineTo(b.left,b.bottom); ctx.stroke();
-    }
-    if(state.cell){
-      for(let r=0;r<rows;r++){
-        for(let c=0;c<cols;c++){
-          const x0=b.left+c*cellW, y0=b.top+r*cellH, x1=x0+cellW, y1=y0+cellH;
-          ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(x1,y0); ctx.lineTo(x0,y1); ctx.stroke();
-        }
-      }
-    }
-
-    let anchorCount=0;
-    if(state.anchors){
-      const r=Math.max(2, Math.round(Math.min(w,h)*0.0055));
-      ctx.fillStyle='#000';
-      ctx.strokeStyle=guideColor.value;
-      ctx.lineWidth=Math.max(1, lw*0.8);
-      for(let i=0;i<=cols;i++){
-        for(let j=0;j<=rows;j++){
-          const px=b.left+i*cellW, py=b.top+j*cellH;
-          ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
-          anchorCount++;
-        }
-      }
-      if(state.cell || state.corner){
-        for(let rr=0;rr<rows;rr++){
-          for(let cc=0;cc<cols;cc++){
-            const cx=b.left+(cc+0.5)*cellW, cy=b.top+(rr+0.5)*cellH;
-            ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
-            anchorCount++;
-          }
-        }
-      }
-    }
-
-    // bounds outline (faint, for reference)
-    ctx.strokeStyle='rgba(201,107,92,0.55)';
-    ctx.lineWidth=Math.max(1, lw*0.6);
-    ctx.setLineDash([6,5]);
-    ctx.strokeRect(b.left, b.top, b.right-b.left, b.bottom-b.top);
-    ctx.setLineDash([]);
-
-    statSize.textContent=w+' × '+h+' px';
-    statBounds.textContent=Math.round(b.right-b.left)+' × '+Math.round(b.bottom-b.top)+' px';
-    statGrid.textContent=cols+' × '+rows;
-    statAnchors.textContent=anchorCount;
-  }
-
-  function analyzeAndDraw(){
-    bounds=detectBounds(parseInt(sensitivity.value,10));
-    draw();
+  function readState(){
+    const rows=clampInt(rowsEl.value,1,8);
+    const cols=clampInt(colsEl.value,1,8);
+    const cellW=clampInt(cellWEl.value,200,2160);
+    const cellH=clampInt(cellHEl.value,200,2160);
+    return {rows,cols,cellW,cellH,
+      width:cols*cellW, height:rows*cellH};
   }
 
   function syncColor(from){
-    if(from==='picker'){ guideColorHex.value=guideColor.value.toUpperCase(); }
+    if(from==='picker'){ bgColorHex.value=bgColor.value.toUpperCase(); }
     else {
-      let v=guideColorHex.value.trim();
+      let v=bgColorHex.value.trim();
       if(!v.startsWith('#')) v='#'+v;
-      if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v)){
-        guideColor.value = v.length===4 ? '#'+v.slice(1).split('').map(c=>c+c).join('') : v;
-      }
+      if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v)){ bgColor.value = v.length===4 ? '#'+v.slice(1).split('').map(c=>c+c).join('') : v; }
     }
   }
 
-  function bindSwitch(el, key){
-    el.addEventListener('click', ()=>{
-      state[key]=!state[key];
-      el.classList.toggle('on', state[key]);
-      draw();
-    });
+  function updateStats(){
+    const s=readState();
+    const guides=(s.rows-1)+(s.cols-1);
+    statCanvas.textContent = s.width+' × '+s.height+' px';
+    statGrid.textContent = s.cols+' × '+s.rows+' · '+(s.cols*s.rows)+' tiles';
+    statGuides.textContent = guides;
+    const bytes = s.width*s.height*3 + 4096;
+    statFileSize.textContent = '~'+(bytes/1048576).toFixed(1)+' MB';
+    const bigSide = Math.max(s.width,s.height);
+    const megapixels = (s.width*s.height)/1e6;
+    sizeWarn.classList.toggle('show', megapixels>36 || bigSide>7000);
+    return s;
   }
-  bindSwitch(toggleCorner,'corner');
-  bindSwitch(toggleCell,'cell');
-  bindSwitch(toggleAnchors,'anchors');
 
-  sensitivity.addEventListener('input', ()=>{ sensVal.textContent=sensitivity.value; });
-  reanalyzeBtn.addEventListener('click', ()=>{
-    if(!sourceImage) return;
-    statusEl.textContent='Re-analyzing…';
-    setTimeout(()=>{ analyzeAndDraw(); statusEl.textContent='Bounds updated.'; }, 20);
-  });
+  function drawPreview(){
+    const s=updateStats();
+    const maxDim=640;
+    const scale=Math.min(maxDim/s.width, maxDim/s.height);
+    const w=Math.round(s.width*scale), h=Math.round(s.height*scale);
+    canvas.width=w; canvas.height=h;
 
-  [rowsEl,colsEl].forEach(el=>el.addEventListener('input', draw));
-  guideColor.addEventListener('input', ()=>{ syncColor('picker'); draw(); });
-  guideColorHex.addEventListener('input', ()=>{ syncColor('hex'); draw(); });
+    ctx.fillStyle=bgColor.value;
+    ctx.fillRect(0,0,w,h);
 
-  downloadBtn.addEventListener('click', ()=>{
-    if(!canvas) return;
-    canvas.toBlob(blob=>{
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement('a');
-      a.href=url; a.download='grid-analysis.png';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url), 4000);
-      statusEl.textContent='Downloaded grid-analysis.png at full resolution ('+canvas.width+'×'+canvas.height+').';
-    }, 'image/png');
-  });
+    // subtle tile shading so cells read distinctly, alternating
+    const cw=w/s.cols, ch=h/s.rows;
+    for(let r=0;r<s.rows;r++){
+      for(let c=0;c<s.cols;c++){
+        ctx.fillStyle = (r+c)%2===0 ? 'rgba(255,255,255,0.015)' : 'rgba(255,255,255,0.0)';
+        ctx.fillRect(c*cw, r*ch, cw, ch);
+      }
+    }
+
+    // tile boundaries (gold, faint)
+    ctx.strokeStyle='rgba(201,163,92,0.35)';
+    ctx.lineWidth=1;
+    for(let c=1;c<s.cols;c++){
+      const x=Math.round(c*cw)+0.5;
+      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
+    }
+    for(let r=1;r<s.rows;r++){
+      const y=Math.round(r*ch)+0.5;
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+    }
+
+    // guide lines (blue, dashed, on top) — mirrors what PS guides look like
+    ctx.strokeStyle='rgba(79,163,255,0.85)';
+    ctx.setLineDash([5,4]);
+    ctx.lineWidth=1;
+    for(let c=1;c<s.cols;c++){
+      const x=Math.round(c*cw)+0.5;
+      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
+    }
+    for(let r=1;r<s.rows;r++){
+      const y=Math.round(r*ch)+0.5;
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // outer frame
+    ctx.strokeStyle='rgba(255,255,255,0.12)';
+    ctx.strokeRect(0.5,0.5,w-1,h-1);
+  }
+
+  // ---- PSD binary construction ----
+
+  function u16(n){ const b=new Uint8Array(2); b[0]=(n>>8)&0xff; b[1]=n&0xff; return b; }
+  function u32(n){ const b=new Uint8Array(4); b[0]=(n>>>24)&0xff; b[1]=(n>>>16)&0xff; b[2]=(n>>>8)&0xff; b[3]=n&0xff; return b; }
+  function asciiBytes(s){ const b=new Uint8Array(s.length); for(let i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+  function concat(parts){
+    let total=0; for(const p of parts) total+=p.length;
+    const out=new Uint8Array(total);
+    let off=0;
+    for(const p of parts){ out.set(p,off); off+=p.length; }
+    return out;
+  }
+
+  function buildGuidesResourceData(guides){
+    const parts=[ u32(1), u32(576), u32(576), u32(guides.length) ];
+    for(const g of guides){
+      parts.push(u32(Math.round(g.pos*32)));
+      parts.push(new Uint8Array([g.dir])); // 0 = vertical guide (x pos), 1 = horizontal guide (y pos)
+    }
+    return concat(parts);
+  }
+
+  function buildResolutionInfoData(ppi){
+    const fixed = Math.round(ppi*65536); // 16.16 fixed point
+    return concat([ u32(fixed), u16(1), u16(1), u32(fixed), u16(1), u16(1) ]);
+  }
+
+  function resourceBlock(id, data){
+    const parts=[ asciiBytes('8BIM'), u16(id), new Uint8Array([0,0]), u32(data.length), data ];
+    if(data.length % 2 !== 0) parts.push(new Uint8Array([0]));
+    return concat(parts);
+  }
+
+  function buildPSDBlob(state){
+    const {width,height,cols,rows,cellW,cellH}=state;
+    const {r,g,b}=hexToRgb(bgColorHex.value.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/)?bgColorHex.value:bgColor.value);
+
+    const guides=[];
+    for(let c=1;c<cols;c++) guides.push({pos:c*cellW, dir:0}); // vertical
+    for(let rIdx=1;rIdx<rows;rIdx++) guides.push({pos:rIdx*cellH, dir:1}); // horizontal
+
+    const header = concat([
+      asciiBytes('8BPS'),
+      u16(1),
+      new Uint8Array(6),
+      u16(3),
+      u32(height),
+      u32(width),
+      u16(8),
+      u16(3)
+    ]);
+
+    const colorModeSection = u32(0);
+
+    const guideData = buildGuidesResourceData(guides);
+    const guideResource = resourceBlock(1032, guideData);
+    const resolutionResource = resourceBlock(1005, buildResolutionInfoData(300));
+    const resourcesBody = concat([resolutionResource, guideResource]);
+    const resourcesSection = concat([ u32(resourcesBody.length), resourcesBody ]);
+
+    const layerMaskSection = u32(0);
+
+    const compression = u16(0);
+
+    const total = width*height;
+    const rPlane = new Uint8Array(total).fill(r);
+    const gPlane = new Uint8Array(total).fill(g);
+    const bPlane = new Uint8Array(total).fill(b);
+
+    const blob = new Blob(
+      [header, colorModeSection, resourcesSection, layerMaskSection, compression, rPlane, gPlane, bPlane],
+      { type:'application/octet-stream' }
+    );
+    return blob;
+  }
+
+  function downloadBlob(blob, name){
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  }
+
+  function downloadText(text, name){
+    downloadBlob(new Blob([text], {type:'text/plain'}), name);
+  }
+
+  // Builds an Adobe ExtendScript (.jsx) that slices the currently-open PSD
+  // into ROWS x COLS tiles along the exact guide positions and exports each
+  // tile at maximum quality (lossless PNG-24, no downsampling).
+  function buildExportScript(state, baseName){
+    const {rows, cols} = state;
+    return [
+'#target photoshop',
+'// ' + baseName + ' — grid export script',
+'// Generated by Grid Foundry. Slices the active document into a ROWS x COLS',
+'// grid matching the guides, and exports every tile at maximum quality.',
+'',
+'// ---------------- CONFIG ----------------',
+'var ROWS = ' + rows + ';',
+'var COLS = ' + cols + ';',
+'var EXPORT_FORMAT = "PNG";   // "PNG" (lossless, recommended) or "JPG"',
+'var JPEG_QUALITY = 12;       // 0-12, only used if EXPORT_FORMAT is "JPG"',
+'var FILE_PREFIX = "' + baseName + '";',
+'// Instagram profile grids fill newest-first, top-left. If you plan to post',
+'// tiles in order starting from the bottom-right, set this to true so the',
+'// exported files are numbered in reverse posting order.',
+'var REVERSE_POST_ORDER = false;',
+'// -----------------------------------------',
+'',
+'function exportGrid(){',
+'  if (app.documents.length === 0){',
+'    alert("Open the grid PSD first, then run this script.");',
+'    return;',
+'  }',
+'',
+'  var sourceDoc = app.activeDocument;',
+'  var outputFolder = Folder.selectDialog("Choose a folder to export the " + (ROWS*COLS) + " tiles into");',
+'  if (!outputFolder) return;',
+'',
+'  var originalRulerUnits = app.preferences.rulerUnits;',
+'  app.preferences.rulerUnits = Units.PIXELS;',
+'',
+'  var docWidth = sourceDoc.width.as("px");',
+'  var docHeight = sourceDoc.height.as("px");',
+'  var cellW = docWidth / COLS;',
+'  var cellH = docHeight / ROWS;',
+'',
+'  var order = [];',
+'  for (var r = 0; r < ROWS; r++){',
+'    for (var c = 0; c < COLS; c++){',
+'      order.push({ r: r, c: c });',
+'    }',
+'  }',
+'  if (REVERSE_POST_ORDER) order.reverse();',
+'',
+'  var exported = 0;',
+'  for (var i = 0; i < order.length; i++){',
+'    var r = order[i].r, c = order[i].c;',
+'    var left   = Math.round(c * cellW);',
+'    var top    = Math.round(r * cellH);',
+'    var right  = Math.round((c + 1) * cellW);',
+'    var bottom = Math.round((r + 1) * cellH);',
+'',
+'    var tileDoc = sourceDoc.duplicate(FILE_PREFIX + "_tile", true);',
+'    tileDoc.flatten();',
+'    tileDoc.crop([left, top, right, bottom]);',
+'',
+'    var num = (i + 1 < 10 ? "0" : "") + (i + 1);',
+'    var fileName = FILE_PREFIX + "_" + num + "_r" + (r + 1) + "c" + (c + 1);',
+'    var file;',
+'',
+'    if (EXPORT_FORMAT === "PNG"){',
+'      file = new File(outputFolder + "/" + fileName + ".png");',
+'      var pngOpts = new PNGSaveOptions();',
+'      pngOpts.compression = 0;      // 0 = no compression, maximum quality',
+'      pngOpts.interlaced = false;',
+'      tileDoc.saveAs(file, pngOpts, true, Extension.LOWERCASE);',
+'    } else {',
+'      file = new File(outputFolder + "/" + fileName + ".jpg");',
+'      var jpgOpts = new JPEGSaveOptions();',
+'      jpgOpts.quality = JPEG_QUALITY;',
+'      jpgOpts.embedColorProfile = true;',
+'      jpgOpts.formatOptions = FormatOptions.STANDARDBASELINE;',
+'      jpgOpts.matte = MatteType.NONE;',
+'      tileDoc.saveAs(file, jpgOpts, true, Extension.LOWERCASE);',
+'    }',
+'',
+'    tileDoc.close(SaveOptions.DONOTSAVECHANGES);',
+'    exported++;',
+'  }',
+'',
+'  app.preferences.rulerUnits = originalRulerUnits;',
+'  alert("Exported " + exported + " tiles (" + COLS + "\u00d7" + ROWS + ") at full quality to:\\n" + outputFolder.fsName);',
+'}',
+'',
+'exportGrid();',
+''
+    ].join('\n');
+  }
+
+  // Builds a self-contained Adobe ExtendScript (.jsx) that opens a custom
+  // dark-themed dialog inside Photoshop for drawing diagonal / anchor-point
+  // construction grids — the style used to build icons and monograms.
+  function buildConstructionGridScript(state){
+    const defRows = state.rows, defCols = state.cols;
+    return [
+'#target photoshop',
+'// Construction Grid — Grid Foundry',
+'// A custom-UI Photoshop tool for automating the diagonal / anchor-point',
+'// grids used to construct icons, monograms and geometric marks.',
+'// Run via File > Scripts > Browse... with a document open.',
+'',
+'if (app.documents.length === 0){',
+'  alert("Open a document first, then run Construction Grid.");',
+'} else {',
+'  buildUI();',
+'}',
+'',
+'var LAYER_NAME = "Construction Grid";',
+'',
+'function buildUI(){',
+'  var COL_BG    = [0.043, 0.043, 0.051];',
+'  var COL_PANEL = [0.086, 0.082, 0.094];',
+'  var COL_TEXT  = [0.937, 0.914, 0.867];',
+'  var COL_DIM   = [0.62, 0.60, 0.55];',
+'',
+'  function brush(w, rgb){ return w.graphics.newBrush(w.graphics.BrushType.SOLID_COLOR, rgb.concat([1])); }',
+'  function pen(w, rgb){ return w.graphics.newPen(w.graphics.PenType.SOLID_COLOR, rgb.concat([1]), 1); }',
+'  function styleText(t, rgb){ try{ t.graphics.foregroundColor = pen(t, rgb); }catch(e){} return t; }',
+'  function stylePanel(p){ try{ p.graphics.backgroundColor = brush(p, COL_PANEL); }catch(e){} return p; }',
+'',
+'  var win = new Window("dialog", "Construction Grid \u2014 Grid Foundry");',
+'  win.orientation = "column";',
+'  win.alignChildren = "fill";',
+'  win.spacing = 12;',
+'  win.margins = 18;',
+'  try{ win.graphics.backgroundColor = brush(win, COL_BG); }catch(e){}',
+'',
+'  var header = win.add("statictext", undefined, "CONSTRUCTION GRID");',
+'  try{ header.graphics.font = ScriptUI.newFont(header.graphics.font.name, "BOLD", 15); }catch(e){}',
+'  styleText(header, COL_TEXT);',
+'',
+'  var sub = win.add("statictext", undefined, "Diagonals and anchor points for icon / monogram construction");',
+'  styleText(sub, COL_DIM);',
+'',
+'  var gridPanel = win.add("panel", undefined, "Grid");',
+'  stylePanel(gridPanel);',
+'  gridPanel.orientation = "row";',
+'  gridPanel.alignChildren = "left";',
+'  gridPanel.margins = 14; gridPanel.spacing = 18;',
+'',
+'  var rowsGroup = gridPanel.add("group");',
+'  rowsGroup.orientation = "column"; rowsGroup.alignChildren = "left";',
+'  styleText(rowsGroup.add("statictext", undefined, "Rows"), COL_DIM);',
+'  var rowsInput = rowsGroup.add("edittext", undefined, "' + defRows + '");',
+'  rowsInput.characters = 4;',
+'',
+'  var colsGroup = gridPanel.add("group");',
+'  colsGroup.orientation = "column"; colsGroup.alignChildren = "left";',
+'  styleText(colsGroup.add("statictext", undefined, "Columns"), COL_DIM);',
+'  var colsInput = colsGroup.add("edittext", undefined, "' + defCols + '");',
+'  colsInput.characters = 4;',
+'',
+'  var boundsGroup = gridPanel.add("group");',
+'  boundsGroup.orientation = "column"; boundsGroup.alignChildren = "left";',
+'  styleText(boundsGroup.add("statictext", undefined, "Bounds"), COL_DIM);',
+'  var boundsDropdown = boundsGroup.add("dropdownlist", undefined, ["Full canvas", "Active selection"]);',
+'  boundsDropdown.selection = 0;',
+'',
+'  var diagPanel = win.add("panel", undefined, "Diagonals");',
+'  stylePanel(diagPanel);',
+'  diagPanel.orientation = "column";',
+'  diagPanel.alignChildren = "left";',
+'  diagPanel.margins = 14; diagPanel.spacing = 6;',
+'  var cornerDiagCheck = diagPanel.add("checkbox", undefined, "Corner-to-corner diagonals (full bounds)");',
+'  cornerDiagCheck.value = true;',
+'  styleText(cornerDiagCheck, COL_DIM);',
+'  var cellDiagCheck = diagPanel.add("checkbox", undefined, "Per-cell diagonals (X in every cell)");',
+'  cellDiagCheck.value = false;',
+'  styleText(cellDiagCheck, COL_DIM);',
+'',
+'  var anchorPanel = win.add("panel", undefined, "Anchor points");',
+'  stylePanel(anchorPanel);',
+'  anchorPanel.orientation = "row";',
+'  anchorPanel.alignChildren = "left";',
+'  anchorPanel.margins = 14; anchorPanel.spacing = 18;',
+'  var anchorCheck = anchorPanel.add("checkbox", undefined, "Show anchor dots");',
+'  anchorCheck.value = true;',
+'  styleText(anchorCheck, COL_DIM);',
+'  var radiusGroup = anchorPanel.add("group");',
+'  radiusGroup.orientation = "column"; radiusGroup.alignChildren = "left";',
+'  styleText(radiusGroup.add("statictext", undefined, "Dot radius (px)"), COL_DIM);',
+'  var radiusInput = radiusGroup.add("edittext", undefined, "5");',
+'  radiusInput.characters = 4;',
+'',
+'  var stylePnl = win.add("panel", undefined, "Style");',
+'  stylePanel(stylePnl);',
+'  stylePnl.orientation = "row";',
+'  stylePnl.alignChildren = "left";',
+'  stylePnl.margins = 14; stylePnl.spacing = 18;',
+'',
+'  var widthGroup = stylePnl.add("group");',
+'  widthGroup.orientation = "column"; widthGroup.alignChildren = "left";',
+'  styleText(widthGroup.add("statictext", undefined, "Line width (px)"), COL_DIM);',
+'  var widthInput = widthGroup.add("edittext", undefined, "1.5");',
+'  widthInput.characters = 4;',
+'',
+'  var opacityGroup = stylePnl.add("group");',
+'  opacityGroup.orientation = "column"; opacityGroup.alignChildren = "left";',
+'  styleText(opacityGroup.add("statictext", undefined, "Opacity (%)"), COL_DIM);',
+'  var opacityInput = opacityGroup.add("edittext", undefined, "100");',
+'  opacityInput.characters = 4;',
+'',
+'  var colorGroup = stylePnl.add("group");',
+'  colorGroup.orientation = "column"; colorGroup.alignChildren = "left";',
+'  styleText(colorGroup.add("statictext", undefined, "Color"), COL_DIM);',
+'  var colorState = { r: 79, g: 163, b: 255 };',
+'  var colorBtn = colorGroup.add("button", undefined, "");',
+'  colorBtn.preferredSize = [44, 22];',
+'  colorBtn.onDraw = function(){',
+'    try{',
+'      var g = this.graphics;',
+'      g.newPath();',
+'      g.rectPath(0, 0, this.size[0], this.size[1]);',
+'      g.fillPath(g.newBrush(g.BrushType.SOLID_COLOR, [colorState.r/255, colorState.g/255, colorState.b/255, 1]));',
+'    }catch(e){}',
+'  };',
+'  colorBtn.onClick = function(){',
+'    var startHex = (colorState.r<<16) | (colorState.g<<8) | colorState.b;',
+'    var picked = $.colorPicker(startHex);',
+'    if(picked >= 0){',
+'      colorState.r = (picked>>16)&255; colorState.g = (picked>>8)&255; colorState.b = picked&255;',
+'      colorBtn.notify("onDraw");',
+'    }',
+'  };',
+'',
+'  var btnGroup = win.add("group");',
+'  btnGroup.orientation = "row";',
+'  btnGroup.alignment = "fill";',
+'  btnGroup.alignChildren = "fill";',
+'  btnGroup.spacing = 10;',
+'  var clearBtn = btnGroup.add("button", undefined, "Clear grid");',
+'  var genBtn2  = btnGroup.add("button", undefined, "Generate grid");',
+'  var closeBtn = btnGroup.add("button", undefined, "Close");',
+'',
+'  clearBtn.onClick = function(){ clearGrid(); };',
+'  genBtn2.onClick = function(){',
+'    try{',
+'      generateGrid({',
+'        rows: Math.max(1, parseInt(rowsInput.text,10) || 1),',
+'        cols: Math.max(1, parseInt(colsInput.text,10) || 1),',
+'        useSelection: boundsDropdown.selection.index === 1,',
+'        cornerDiagonals: cornerDiagCheck.value,',
+'        cellDiagonals: cellDiagCheck.value,',
+'        anchors: anchorCheck.value,',
+'        dotRadius: Math.max(0.5, parseFloat(radiusInput.text) || 5),',
+'        lineWidth: Math.max(0.25, parseFloat(widthInput.text) || 1.5),',
+'        opacity: Math.min(100, Math.max(1, parseInt(opacityInput.text,10) || 100)),',
+'        color: colorState',
+'      });',
+'    }catch(err){',
+'      alert("Could not generate grid:\\n" + err.message);',
+'    }',
+'  };',
+'  closeBtn.onClick = function(){ win.close(); };',
+'',
+'  win.center();',
+'  win.show();',
+'}',
+'',
+'function clearGrid(){',
+'  var doc = app.activeDocument;',
+'  try{ doc.artLayers.getByName(LAYER_NAME).remove(); }catch(e){}',
+'}',
+'',
+'function getBoundsPx(doc, useSelection){',
+'  if(useSelection){',
+'    try{',
+'      var b = doc.selection.bounds;',
+'      var left = b[0].as("px"), top = b[1].as("px"), right = b[2].as("px"), bottom = b[3].as("px");',
+'      if(right > left && bottom > top) return { left:left, top:top, right:right, bottom:bottom };',
+'    }catch(e){}',
+'    alert("No active selection found \u2014 using full canvas instead.");',
+'  }',
+'  return { left:0, top:0, right: doc.width.as("px"), bottom: doc.height.as("px") };',
+'}',
+'',
+'function lineQuad(x1,y1,x2,y2,w){',
+'  var dx = x2-x1, dy = y2-y1;',
+'  var len = Math.sqrt(dx*dx + dy*dy);',
+'  if(len === 0) return null;',
+'  var ux = -dy/len, uy = dx/len, hw = w/2;',
+'  return [',
+'    [x1+ux*hw, y1+uy*hw],',
+'    [x2+ux*hw, y2+uy*hw],',
+'    [x2-ux*hw, y2-uy*hw],',
+'    [x1-ux*hw, y1-uy*hw]',
+'  ];',
+'}',
+'',
+'function circlePoly(cx,cy,r,segments){',
+'  var pts = [];',
+'  for(var i=0;i<segments;i++){',
+'    var a = (i/segments) * Math.PI * 2;',
+'    pts.push([cx + Math.cos(a)*r, cy + Math.sin(a)*r]);',
+'  }',
+'  return pts;',
+'}',
+'',
+'function generateGrid(opts){',
+'  var doc = app.activeDocument;',
+'  var originalRulerUnits = app.preferences.rulerUnits;',
+'  app.preferences.rulerUnits = Units.PIXELS;',
+'',
+'  clearGrid();',
+'',
+'  var b = getBoundsPx(doc, opts.useSelection);',
+'  try{ doc.selection.deselect(); }catch(e){}',
+'',
+'  var W = b.right - b.left, H = b.bottom - b.top;',
+'  var cols = opts.cols, rows = opts.rows;',
+'  var cellW = W/cols, cellH = H/rows;',
+'  var polys = [];',
+'',
+'  for(var c=1;c<cols;c++){',
+'    var x = b.left + c*cellW;',
+'    polys.push(lineQuad(x, b.top, x, b.bottom, opts.lineWidth));',
+'  }',
+'  for(var r=1;r<rows;r++){',
+'    var y = b.top + r*cellH;',
+'    polys.push(lineQuad(b.left, y, b.right, y, opts.lineWidth));',
+'  }',
+'  if(opts.cornerDiagonals){',
+'    polys.push(lineQuad(b.left, b.top, b.right, b.bottom, opts.lineWidth));',
+'    polys.push(lineQuad(b.right, b.top, b.left, b.bottom, opts.lineWidth));',
+'  }',
+'  if(opts.cellDiagonals){',
+'    for(var rr=0; rr<rows; rr++){',
+'      for(var cc=0; cc<cols; cc++){',
+'        var x0=b.left+cc*cellW, y0=b.top+rr*cellH, x1=x0+cellW, y1=y0+cellH;',
+'        polys.push(lineQuad(x0,y0,x1,y1,opts.lineWidth));',
+'        polys.push(lineQuad(x1,y0,x0,y1,opts.lineWidth));',
+'      }',
+'    }',
+'  }',
+'  if(opts.anchors){',
+'    for(var i=0;i<=cols;i++){',
+'      for(var j=0;j<=rows;j++){',
+'        polys.push(circlePoly(b.left+i*cellW, b.top+j*cellH, opts.dotRadius, 20));',
+'      }',
+'    }',
+'    if(opts.cellDiagonals || opts.cornerDiagonals){',
+'      for(var rr2=0; rr2<rows; rr2++){',
+'        for(var cc2=0; cc2<cols; cc2++){',
+'          polys.push(circlePoly(b.left+(cc2+0.5)*cellW, b.top+(rr2+0.5)*cellH, opts.dotRadius, 20));',
+'        }',
+'      }',
+'    }',
+'  }',
+'',
+'  var validPolys = [];',
+'  for(var k=0;k<polys.length;k++){ if(polys[k]) validPolys.push(polys[k]); }',
+'  if(validPolys.length === 0){',
+'    alert("Nothing to draw \u2014 enable at least one grid element.");',
+'    app.preferences.rulerUnits = originalRulerUnits;',
+'    return;',
+'  }',
+'',
+'  for(var p=0;p<validPolys.length;p++){',
+'    doc.selection.select(validPolys[p], p===0 ? SelectionType.REPLACE : SelectionType.EXTEND, 0, false);',
+'  }',
+'',
+'  var layer = doc.artLayers.add();',
+'  layer.name = LAYER_NAME;',
+'',
+'  var fillColor = new SolidColor();',
+'  fillColor.rgb.red = opts.color.r;',
+'  fillColor.rgb.green = opts.color.g;',
+'  fillColor.rgb.blue = opts.color.b;',
+'',
+'  doc.selection.fill(fillColor, ColorBlendMode.NORMAL, opts.opacity, false);',
+'  try{ doc.selection.deselect(); }catch(e){}',
+'',
+'  app.preferences.rulerUnits = originalRulerUnits;',
+'  alert("Construction grid generated on layer \\"" + LAYER_NAME + "\\".\\nHide or delete this layer before exporting final tiles.");',
+'}',
+''
+    ].join('\n');
+  }
+
+  async function generate(){
+    const s=readState();
+    genBtn.disabled=true;
+    statusEl.textContent='Building canvas + guides…';
+    await new Promise(r=>setTimeout(r,30)); // let UI paint before the heavy fill
+    try{
+      const blob=buildPSDBlob(s);
+      let name=(filenameEl.value||'instagram-grid').trim().replace(/\.psd$/i,'');
+      if(!name) name='instagram-grid';
+      downloadBlob(blob, name+'.psd');
+      statusEl.textContent='Downloaded '+name+'.psd — '+(blob.size/1048576).toFixed(1)+' MB, '+s.cols+'×'+s.rows+' grid, '+((s.cols-1)+(s.rows-1))+' guides.';
+    }catch(err){
+      statusEl.textContent='Something went wrong: '+err.message;
+    }
+    genBtn.disabled=false;
+  }
+
+  function generateScript(){
+    const s=readState();
+    let name=(filenameEl.value||'instagram-grid').trim().replace(/\.psd$/i,'');
+    if(!name) name='instagram-grid';
+    const script=buildExportScript(s, name);
+    downloadText(script, name+'-export-script.jsx');
+    statusEl.textContent='Downloaded '+name+'-export-script.jsx — run it in Photoshop with the grid PSD open to export all '+(s.cols*s.rows)+' tiles at full quality.';
+  }
+
+  function generatePlugin(){
+    const s=readState();
+    const script=buildConstructionGridScript(s);
+    downloadText(script, 'construction-grid-plugin.jsx');
+    statusEl.textContent='Downloaded construction-grid-plugin.jsx — run it in Photoshop (File \u2192 Scripts \u2192 Browse) for a custom dialog with rows, columns, diagonals, anchor dots, color and opacity controls.';
+  }
+
+  [rowsEl,colsEl,cellWEl,cellHEl].forEach(el=>el.addEventListener('input', drawPreview));
+  bgColor.addEventListener('input', ()=>{ syncColor('picker'); drawPreview(); });
+  bgColorHex.addEventListener('input', ()=>{ syncColor('hex'); drawPreview(); });
+  genBtn.addEventListener('click', generate);
+  scriptBtn.addEventListener('click', generateScript);
+  pluginBtn.addEventListener('click', generatePlugin);
+
+  drawPreview();
 })();
 </script>
 </body>
